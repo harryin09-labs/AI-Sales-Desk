@@ -1,0 +1,69 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the AI Sales Desk workflow with eight fictional enquiries.">
+  <meta property="og:title" content="AI Sales Desk | Harpreet Singh Lab">
+  <meta property="og:description" content="Turn conversations into sales opportunities.">
+  <meta property="og:image" content="https://harryin09-labs.github.io/AI-Sales-Desk/assets/hsl-social-preview.png">
+  <title>AI Sales Desk Demo | Harpreet Singh Lab</title>
+  <link rel="icon" href="../assets/hsl-logo.png">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #0b1020; color: #e8eef9; font: 16px/1.6 system-ui,sans-serif; }
+    main { width: min(100% - 40px, 960px); margin: 44px auto; display: grid; gap: 24px; }
+    header, section { padding: clamp(20px, 5vw, 44px); background: #121a2e; border: 1px solid #334663; border-radius: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; color: #c0cce2; }
+    img { border-radius: 9px; }
+    h1,h2,p { margin: 0 0 12px; }
+    h1 { font-size: clamp(42px, 8vw, 76px); line-height: 1.04; margin-top: 24px; }
+    .tagline { color: #ffb547; font-size: clamp(19px, 4vw, 28px); }
+    a { color: #ffbd61; }
+    .button { display: inline-block; margin-top: 10px; background: #ffb547; border-radius: 8px; color: #0b1020; padding: 10px 16px; font-weight: 700; text-decoration: none; }
+    .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 20px 0; }
+    label { display: grid; gap: 6px; }
+    input { width: 100%; min-height: 42px; padding: 8px; background: #18223c; border: 1px solid #617497; border-radius: 6px; color: inherit; font: inherit; }
+    output { display: block; color: #ffb547; font-weight: 700; }
+    :focus-visible { outline: 2px solid #ffb547; outline-offset: 4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand"><img src="../assets/hsl-logo.png" width="40" height="40" alt="HSL"> Harpreet Singh Lab</div>
+      <h1>AI Sales Desk</h1>
+      <p class="tagline">Turn conversations into sales opportunities.</p>
+      <p>Explore a nine-agent sales workspace that turns raw enquiries into qualified leads, policy-checked reply drafts, follow-up plans and sales intelligence.</p>
+      <a class="button" href="../ai_sales_desk.html">Open offline synthetic demo</a>
+      <p>Load the eight fictional leads, run the agents, then explore the lead queue, Pipeline and Insights. The demo uses local rules and requires no AI account.</p>
+    </header>
+    <section aria-labelledby="calculator">
+      <h2 id="calculator">Enquiry processing time calculator</h2>
+      <p>Adjust the assumptions to estimate potential time saved. The example inputs are illustrative. No time savings have been measured.</p>
+      <div class="fields">
+        <label>Enquiries per week <input id="volume" type="number" min="0" max="100000" step="1" value="40"></label>
+        <label>Manual minutes per enquiry <input id="manual" type="number" min="0" max="1440" step="0.5" value="12"></label>
+        <label>Assisted minutes with review <input id="assisted" type="number" min="0" max="1440" step="0.5" value="5"></label>
+      </div>
+      <output id="estimate" aria-live="polite"></output>
+    </section>
+    <footer><a href="https://github.com/harryin09-labs/AI-Sales-Desk">View the GitHub repository</a></footer>
+  </main>
+  <script>
+    const [volume, manual, assisted] = ['volume', 'manual', 'assisted'].map(id => document.getElementById(id));
+    const output = document.getElementById('estimate');
+    function estimate() {
+      if ([volume, manual, assisted].some(input => !input.validity.valid || input.value === '')) {
+        output.textContent = 'Enter values within the indicated ranges.';
+        return;
+      }
+      const difference = (manual.valueAsNumber - assisted.valueAsNumber) * volume.valueAsNumber / 60;
+      output.textContent = Math.abs(difference).toLocaleString(undefined, { maximumFractionDigits: 1 })
+        + (difference < 0 ? ' additional hours per week (illustrative)' : ' hours saved per week (illustrative)');
+    }
+    [volume, manual, assisted].forEach(input => input.addEventListener('input', estimate));
+    estimate();
+  </script>
+</body>
+</html>
