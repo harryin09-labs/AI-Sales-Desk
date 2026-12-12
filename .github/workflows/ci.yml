@@ -28,4 +28,4 @@ jobs:
         shell: pwsh
         run: |
           ./docs/build-pages.ps1 -OutputDirectory "$env:RUNNER_TEMP/site"
-          if ((Get-ChildItem "$env:RUNNER_TEMP/site" -Force -Recurse -File).Count -ne 6) { throw 'Unexpected Pages artifact content' }
+          if ((Get-ChildItem "$env:RUNNER_TEMP/site" -Force -Recurse -File).Count -ne 8) { throw 'Unexpected Pages artifact content' }

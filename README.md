@@ -1,24 +1,56 @@
-﻿![AI Sales Desk by Harpreet Singh Lab](assets/hsl-banner.png)
+![AI Sales Desk by Harpreet Singh Lab](assets/hsl-banner.png)
 
 # AI Sales Desk
 
 [![Sales Desk CI](https://github.com/harryin09-labs/AI-Sales-Desk/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/harryin09-labs/AI-Sales-Desk/actions/workflows/ci.yml)
 
-**Turn conversations into sales opportunities.**
+**9 specialized agents. One intelligent sales workspace.**
+
+[![Try the offline demo](https://img.shields.io/badge/Try%20the%20demo-FFB547?style=for-the-badge)](https://harryin09-labs.github.io/AI-Sales-Desk/docs/) [![Download beta](https://img.shields.io/badge/Download-beta-18223C?style=for-the-badge)](https://github.com/harryin09-labs/AI-Sales-Desk/releases/tag/v1.0.0-beta.1)
 
 AI Sales Desk is a multi-agent AI sales workspace that transforms raw enquiries into qualified leads, policy-checked reply drafts, follow-up plans and actionable sales intelligence.
 
-## Why it exists
+## From scattered enquiries to a focused sales queue
 
-Enquiries come in from chat, forms, portals, calls and files. Buyer intent lives in free text, while pricing and policy often live somewhere else. It's easy to miss a high-intent lead, quote an outdated figure or let a follow-up slip.
+**Problem → Solution → Benefit:** Stop losing track of scattered enquiries — nine specialized agent stages qualify leads, check reply drafts and plan follow-ups, giving your team more time for sales conversations.
 
-AI Sales Desk creates a prioritized queue with scoring evidence, suggested price categories, draft replies, follow-up suggestions and an agent ledger. Brokers can separate rental and sale enquiries and prepare for brokerage objections or site-visit conversations. Sales teams can standardize tone, triage multilingual enquiries and look for recurring reasons leads stall.
+| Problem | Why it exists | How AI Sales Desk helps |
+| --- | --- | --- |
+| Missed high-intent leads | Enquiries arrive in different channels and formats | A prioritized queue with scoring evidence |
+| Inconsistent replies | Pricing, policies and tone are spread across messages and documents | Truth File, Brand Voice and policy checks |
+| Forgotten follow-ups | Manual reminders and handoffs are easy to miss | Dated follow-up suggestions and call briefings |
+
+## Who it helps
+
+| Use case | Practical benefit |
+| --- | --- |
+| Real estate brokers | Separate rental and purchase enquiries, prepare site-visit conversations and brokerage responses |
+| Small businesses and service providers | Organize inbound enquiries and prepare consistent drafts |
+| Sales teams | Prioritize calls and review recurring objections |
+| Agencies and consultants | Triage project enquiries and match requirements to service information |
+
+## What could you save?
+
+Illustrative scenario: 30 enquiries per day, five working days per week, six minutes of manual handling versus 90 seconds of assisted handling including review.
+
+| Metric | Illustrative result |
+| --- | ---: |
+| Time reclaimed per day | 2 hours 15 minutes |
+| Time reclaimed per week | 11 hours 15 minutes |
+| Time reclaimed per four-week month | 45 hours |
+| Monthly time value at ₹500/hour | ₹22,500 |
+
+These are hypothetical assumptions, not measured benchmarks or guaranteed cash savings. Excludes setup and API costs. [Adjust your own assumptions in the calculator](https://harryin09-labs.github.io/AI-Sales-Desk/docs/#calculator).
+
+**Public beta:** The offline demo uses local rules, fictional data and no Gemini requests. Live Gemini requires separate configuration and remains unverified. Human review is required before contacting customers.
 
 ## Try the offline synthetic demo
 
 Open [ai_sales_desk.html](ai_sales_desk.html) in a browser from a local checkout. Select **Load fictional leads**, then **Run the agents**. Explore **Desk**, **Pipeline** and **Insights**. The eight fictional leads produce **5 hot, 1 warm and 2 cold**. Open [the static showcase](docs/index.html) for an illustrative processing-time calculator.
 
 The demo uses local rules and requires no key, paid service or network access. External draft handoffs and AI media features are disabled in this mode.
+
+[Watch the offline walkthrough](assets/offline-demo.mp4) to see enquiry intake, the nine-agent pipeline, lead prioritization, policy checks, follow-ups and insights.
 
 | Desk | Pipeline | Insights |
 | --- | --- | --- |
@@ -79,6 +111,12 @@ python -m pip install playwright==1.58.0
 python -m playwright install chromium
 python tests/browser_test.py
 ```
+
+## Feedback and contributions
+
+Try the fictional demo, [share feedback or report a reproducible issue](https://github.com/harryin09-labs/AI-Sales-Desk/issues), or star the repository if it is useful. Please never include real customer details, tokens or private business data in reports. Licensing is pending; redistribution and contribution terms are not yet established.
+
+[Launch copy and demo recording script](docs/launch-copy.md)
 
 ## License and notices
 
