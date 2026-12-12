@@ -50,6 +50,8 @@ Open [ai_sales_desk.html](ai_sales_desk.html) in a browser from a local checkout
 
 The demo uses local rules and requires no key, paid service or network access. External draft handoffs and AI media features are disabled in this mode.
 
+[Watch the offline walkthrough](assets/offline-demo.mp4) to see enquiry intake, the nine-agent pipeline, lead prioritization, policy checks, follow-ups and insights.
+
 | Desk | Pipeline | Insights |
 | --- | --- | --- |
 | ![Standalone app desk with fictional enquiries](assets/demo-desk.png) | ![All nine agents completed in the standalone app](assets/demo-pipeline.png) | ![Synthetic lead temperature chart and analytics](assets/demo-insights.png) |
